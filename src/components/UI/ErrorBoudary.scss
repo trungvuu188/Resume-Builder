@@ -1,0 +1,50 @@
+.error-boundary {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-4;
+    background-color: $neutral-50;
+    &__content {
+    max-width: 500px;
+    text-align: center;
+    background: white;
+    padding: $spacing-8;
+    border-radius: $border-radius-xl;
+    box-shadow: $shadow-lg;
+    }
+    &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $error-color;
+    margin-bottom: $spacing-4;
+    }
+    &__message {
+    font-size: $font-size-base;
+    color: $neutral-600;
+    margin-bottom: $spacing-6;
+    line-height: 1.6;
+    }
+    &__details {
+    margin: $spacing-4 0;
+    text-align: left;
+    summary {
+      cursor: pointer;
+      font-weight: $font-weight-medium;
+      margin-bottom: $spacing-2;
+    }
+    
+    pre {
+      background: $neutral-100;
+      padding: $spacing-3;
+      border-radius: $border-radius-md;
+      overflow-x: auto;
+      font-size: $font-size-sm;
+      color: $neutral-700;
+    }
+    }
+    &__actions {
+    display: flex;
+    justify-content: center;
+    }
+    }

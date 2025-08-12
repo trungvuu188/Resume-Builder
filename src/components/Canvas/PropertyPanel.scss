@@ -1,0 +1,214 @@
+@import '../../styles/variables';
+
+.property-panel {
+  width: $property-panel-width;
+  background-color: white;
+  border-left: 1px solid $neutral-200;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform $transition-normal;
+  
+  &--visible {
+    transform: translateX(0);
+  }
+  
+  &__header {
+    padding: $spacing-4;
+    border-bottom: 1px solid $neutral-200;
+    background-color: $neutral-50;
+    flex-shrink: 0;
+  }
+  
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $neutral-800;
+    margin: 0;
+  }
+  
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    padding: $spacing-4;
+  }
+  
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    text-align: center;
+    color: $neutral-500;
+    
+    svg {
+      margin-bottom: $spacing-4;
+      color: $neutral-300;
+    }
+    
+    p {
+      margin: 0;
+      font-size: $font-size-sm;
+    }
+  }
+  
+  &__section {
+    margin-bottom: $spacing-6;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__section-title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $neutral-800;
+    margin-bottom: $spacing-3;
+    padding-bottom: $spacing-2;
+    border-bottom: 1px solid $neutral-200;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  &__row {
+    display: flex;
+    gap: $spacing-3;
+    margin-bottom: $spacing-3;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__field {
+    flex: 1;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__label {
+    display: block;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $neutral-700;
+    margin-bottom: $spacing-1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  &__input {
+    width: 100%;
+    font-size: $font-size-sm;
+    height: 36px;
+  }
+  
+  &__select {
+    width: 100%;
+    font-size: $font-size-sm;
+    height: 36px;
+  }
+  
+  &__slider {
+    width: 100%;
+    margin-bottom: $spacing-1;
+    height: 4px;
+    background: $neutral-200;
+    border-radius: $border-radius-full;
+    outline: none;
+    
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: $primary-color;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: $shadow-sm;
+    }
+    
+    &::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: $primary-color;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: $shadow-sm;
+    }
+  }
+  
+  &__value {
+    font-size: $font-size-xs;
+    color: $neutral-600;
+    text-align: right;
+    font-family: monospace;
+  }
+  
+  &__button-group {
+    display: flex;
+    gap: $spacing-1;
+  }
+  
+  &__button {
+    flex: 1;
+    padding: $spacing-2;
+    border: 1px solid $neutral-300;
+    background: white;
+    font-size: $font-size-xs;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: all $transition-fast;
+    
+    &:first-child {
+      border-radius: $border-radius-md 0 0 $border-radius-md;
+    }
+    
+    &:last-child {
+      border-radius: 0 $border-radius-md $border-radius-md 0;
+    }
+    
+    &:only-child {
+      border-radius: $border-radius-md;
+    }
+    
+    &:hover {
+      background-color: $neutral-50;
+    }
+    
+    &--active {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      color: white;
+      
+      &:hover {
+        background-color: $primary-dark;
+      }
+    }
+  }
+  
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-2;
+    margin-top: $spacing-4;
+    padding-top: $spacing-4;
+    border-top: 1px solid $neutral-200;
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: $breakpoint-lg) {
+  .property-panel {
+    position: fixed;
+    top: $header-height;
+    right: 0;
+    height: calc(100vh - #{$header-height});
+    z-index: $z-modal;
+    box-shadow: $shadow-lg;
+  }
+}

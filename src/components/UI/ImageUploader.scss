@@ -1,0 +1,125 @@
+@import '../../styles/variables';
+
+.image-uploader {
+  &__dropzone {
+    border: 2px dashed $neutral-300;
+    border-radius: $border-radius-lg;
+    padding: $spacing-8;
+    text-align: center;
+    cursor: pointer;
+    transition: all $transition-fast;
+    background: $neutral-50;
+    
+    &:hover {
+      border-color: $primary-color;
+      background: rgba($primary-color, 0.02);
+    }
+    
+    &--active {
+      border-color: $primary-color;
+      background: rgba($primary-color, 0.05);
+      transform: scale(1.02);
+    }
+    
+    &--uploading {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  }
+  
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-4;
+  }
+  
+  &__icon {
+    color: $neutral-400;
+    flex-shrink: 0;
+    
+    .image-uploader__dropzone:hover & {
+      color: $primary-color;
+    }
+    
+    .image-uploader__dropzone--active & {
+      color: $primary-color;
+      transform: scale(1.1);
+    }
+  }
+  
+  &__text {
+    color: $neutral-600;
+    
+    p {
+      margin: 0 0 $spacing-2 0;
+      font-size: $font-size-base;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+  
+  &__formats {
+    font-size: $font-size-sm;
+    color: $neutral-500;
+    margin: 0;
+  }
+  
+  &__uploading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-3;
+    
+    p {
+      margin: 0;
+      color: $neutral-600;
+      font-size: $font-size-sm;
+    }
+  }
+  
+  &__spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid $neutral-200;
+    border-top: 3px solid $primary-color;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  &__error {
+    margin-top: $spacing-3;
+    padding: $spacing-3;
+    background: rgba($error-color, 0.1);
+    border: 1px solid rgba($error-color, 0.3);
+    border-radius: $border-radius-md;
+    color: $error-color;
+    font-size: $font-size-sm;
+    text-align: center;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Mobile responsiveness
+@media (max-width: $breakpoint-sm) {
+  .image-uploader {
+    &__dropzone {
+      padding: $spacing-6;
+    }
+    
+    &__text p {
+      font-size: $font-size-sm;
+    }
+    
+    &__icon svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+}

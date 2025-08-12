@@ -1,0 +1,134 @@
+@import '../styles/variables';
+
+.cv-editor {
+  display: flex;
+  height: 100vh;
+  background-color: $neutral-100;
+  
+  &--loading,
+  &--no-template {
+    align-items: center;
+    justify-content: center;
+  }
+  
+  &--sidebar-collapsed {
+    .cv-editor__sidebar {
+      width: $sidebar-collapsed-width;
+      
+      .cv-editor__sidebar-tab-text {
+        display: none;
+      }
+    }
+  }
+  
+  &__sidebar {
+    width: $sidebar-width;
+    background: white;
+    border-right: 1px solid $neutral-200;
+    display: flex;
+    flex-direction: column;
+    transition: width $transition-normal;
+  }
+  
+  &__sidebar-tabs {
+    display: flex;
+    border-bottom: 1px solid $neutral-200;
+    background: $neutral-50;
+  }
+  
+  &__sidebar-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    padding: $spacing-4;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: all $transition-fast;
+    border-bottom: 2px solid transparent;
+    
+    .cv-editor--sidebar-collapsed & {
+      flex-direction: column;
+      gap: $spacing-1;
+    }
+    
+    &:hover {
+      background-color: $neutral-100;
+    }
+    
+    &--active {
+      background-color: white;
+      border-bottom-color: $primary-color;
+      color: $primary-color;
+    }
+  }
+  
+  &__sidebar-tab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  &__sidebar-tab-text {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    
+    .cv-editor--sidebar-collapsed & {
+      font-size: $font-size-xs;
+    }
+  }
+  
+  &__sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: $spacing-4;
+  }
+  
+  &__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  &__no-template {
+    flex-direction: column;
+    text-align: center;
+    padding: $spacing-8;
+    
+    h2 {
+      font-size: $font-size-2xl;
+      color: $neutral-700;
+      margin-bottom: $spacing-4;
+    }
+    
+    p {
+      color: $neutral-600;
+      margin-bottom: $spacing-6;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .cv-editor {
+    flex-direction: column;
+    
+    &__sidebar {
+      width: 100%;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid $neutral-200;
+    }
+    
+    &__sidebar-tabs {
+      display: flex;
+      justify-content: center;
+    }
+    
+    &__sidebar-tab {
+      min-width: 120px;
+    }
+  }
+}

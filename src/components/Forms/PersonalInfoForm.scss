@@ -1,0 +1,100 @@
+@import '../../styles/variables';
+
+.personal-info-form {
+  &__section {
+    margin-bottom: $spacing-8;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $neutral-800;
+    margin-bottom: $spacing-4;
+    padding-bottom: $spacing-2;
+    border-bottom: 2px solid $primary-color;
+  }
+  
+  &__row {
+    display: flex;
+    gap: $spacing-4;
+    margin-bottom: $spacing-4;
+    
+    @media (max-width: $breakpoint-md) {
+      flex-direction: column;
+      gap: $spacing-3;
+    }
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__field {
+    flex: 1;
+  }
+  
+  &__label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $neutral-700;
+    margin-bottom: $spacing-2;
+    
+    &::after {
+      content: ' *';
+      color: $error-color;
+    }
+    
+    &:not([data-required])::after {
+      display: none;
+    }
+  }
+  
+  &__photo-section {
+    display: flex;
+    justify-content: center;
+  }
+  
+  &__photo-preview {
+    position: relative;
+    display: inline-block;
+  }
+  
+  &__photo-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid $neutral-200;
+    box-shadow: $shadow-sm;
+  }
+  
+  &__photo-remove {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $error-color;
+    color: white;
+    border: 2px solid white;
+    box-shadow: $shadow-sm;
+    
+    &:hover {
+      background: darken($error-color, 10%);
+    }
+  }
+  
+  &__photo-uploader {
+    width: 300px;
+  }
+}

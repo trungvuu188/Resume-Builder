@@ -1,0 +1,141 @@
+@import '../../styles/variables';
+
+.header {
+  height: $header-height;
+  background: white;
+  border-bottom: 1px solid $neutral-200;
+  display: flex;
+  align-items: center;
+  padding: 0 $spacing-4;
+  box-shadow: $shadow-sm;
+  z-index: $z-sticky;
+  position: sticky;
+  top: 0;
+  
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    flex-shrink: 0;
+  }
+  
+  &__center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0; // Allow content to shrink
+  }
+  
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    flex-shrink: 0;
+  }
+  
+  &__sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: $border-radius-md;
+    
+    &:hover {
+      background-color: $neutral-100;
+    }
+  }
+  
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $spacing-2;
+    border-radius: $border-radius-md;
+    transition: background-color $transition-fast;
+    text-decoration: none;
+    
+    &:hover {
+      background-color: $neutral-100;
+    }
+    
+    svg {
+      color: $primary-color;
+      flex-shrink: 0;
+    }
+  }
+  
+  &__logo-text {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $neutral-800;
+    white-space: nowrap;
+    
+    @media (max-width: $breakpoint-sm) {
+      display: none;
+    }
+  }
+  
+  &__template-info {
+    text-align: center;
+    min-width: 0;
+  }
+  
+  &__template-name {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $neutral-800;
+    margin: 0 0 $spacing-1 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  &__template-category {
+    font-size: $font-size-sm;
+    color: $neutral-600;
+    text-transform: capitalize;
+    margin: 0;
+  }
+  
+  &__editor-actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: $breakpoint-md) {
+  .header {
+    padding: 0 $spacing-3;
+    
+    &__template-name {
+      font-size: $font-size-base;
+    }
+    
+    &__template-category {
+      display: none;
+    }
+    
+    &__editor-actions {
+      gap: $spacing-1;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .header {
+    &__center {
+      display: none;
+    }
+    
+    &__right {
+      margin-left: auto;
+    }
+  }
+}

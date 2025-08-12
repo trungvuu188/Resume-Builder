@@ -1,0 +1,224 @@
+.personal-info-form {
+    &__section {
+    margin-bottom: $spacing-8;
+    &:last-child {
+      margin-bottom: 0;
+    }
+    }
+    &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $neutral-800;
+    margin-bottom: $spacing-4;
+    padding-bottom: $spacing-2;
+    border-bottom: 2px solid $primary-color;
+    }
+    &__row {
+    display: flex;
+    gap: $spacing-4;
+    margin-bottom: $spacing-4;
+    @media (max-width: $breakpoint-md) {
+      flex-direction: column;
+      gap: $spacing-3;
+    }
+    }
+    &__field {
+    flex: 1;
+    }
+    &__label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $neutral-700;
+    margin-bottom: $spacing-2;
+    }
+    &__photo-section {
+    display: flex;
+    justify-content: center;
+    }
+    &__photo-preview {
+    position: relative;
+    display: inline-block;
+    }
+    &__photo-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid $neutral-200;
+    }
+    &__photo-remove {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+    &__photo-uploader {
+    width: 300px;
+    }
+    }
+    .experience-form {
+    &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-6;
+    }
+    &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $neutral-800;
+    margin: 0;
+    }
+    &__empty {
+    text-align: center;
+    padding: $spacing-8;
+    background: $neutral-50;
+    border-radius: $border-radius-lg;
+    color: $neutral-600;
+    p {
+      margin: 0;
+    }
+    }
+    &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-4;
+    }
+    }
+    .sortable-experience-item {
+    background: white;
+    border: 1px solid $neutral-200;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    transition: all $transition-fast;
+    &:hover {
+    border-color: $neutral-300;
+    box-shadow: $shadow-sm;
+    }
+    &--dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+    }
+    &--expanded {
+    .sortable-experience-item__expand-icon {
+    transform: rotate(180deg);
+    }
+    }
+    &__header {
+    display: flex;
+    align-items: center;
+    padding: $spacing-4;
+    cursor: pointer;
+    &:hover {
+      background-color: $neutral-50;
+    }
+    }
+    &__drag-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: none;
+    color: $neutral-400;
+    cursor: grab;
+    margin-right: $spacing-3;
+    &:hover {
+      color: $neutral-600;
+    }
+    
+    &:active {
+      cursor: grabbing;
+    }
+    }
+    &__summary {
+    flex: 1;
+    text-align: left;
+    }
+    &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $neutral-800;
+    margin: 0 0 $spacing-1 0;
+    }
+    &__company {
+    font-size: $font-size-sm;
+    color: $neutral-600;
+    margin: 0;
+    }
+    &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-1;
+    }
+    &__expand-icon {
+    transition: transform $transition-fast;
+    }
+    &__delete {
+    color: $error-color;
+    &:hover {
+      background-color: rgba($error-color, 0.1);
+    }
+    }
+    &__form {
+    padding: 0 $spacing-4 $spacing-4;
+    border-top: 1px solid $neutral-200;
+    background: $neutral-50;
+    }
+    &__row {
+    display: flex;
+    gap: $spacing-4;
+    margin-bottom: $spacing-4;
+    @media (max-width: $breakpoint-md) {
+      flex-direction: column;
+      gap: $spacing-3;
+    }
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    }
+    &__field {
+    flex: 1;
+    &--checkbox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: auto;
+    }
+    }
+    &__label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $neutral-700;
+    margin-bottom: $spacing-2;
+    }
+    &__checkbox {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    cursor: pointer;
+    input[type="checkbox"] {
+      margin: 0;
+    }
+    }
+    &__checkbox-text {
+    font-size: $font-size-sm;
+    color: $neutral-700;
+    white-space: nowrap;
+    }
+    &__textarea {
+    resize: vertical;
+    min-height: 100px;
+    }
+    }
